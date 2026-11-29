@@ -94,7 +94,7 @@ public static class DbInitializer
         {
             Id = 1,
             Phone = "096 045 127",
-            Address = "Coronel Lucas Píriz 2548",
+            Address = "Rivera 2412",
         });
         await context.SaveChangesAsync();
     }

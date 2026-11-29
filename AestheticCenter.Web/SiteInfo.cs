@@ -35,9 +35,9 @@ public static class SiteInfo
     /// </summary>
     public static readonly bool ReservaOnlineActiva = false;
 
-    public static readonly string Barrio = "La Blanqueada";
+    public static readonly string Barrio = "Pocitos";
     public static readonly string Ciudad = "Montevideo";
-    public static readonly string CodigoPostal = "11600";
+    public static readonly string CodigoPostal = "11300";
 
     /// <summary>Texto de los horarios, tal como se muestra en pantalla.</summary>
     public static readonly string Horarios = "Lunes a viernes de 9:00 a 19:00";
