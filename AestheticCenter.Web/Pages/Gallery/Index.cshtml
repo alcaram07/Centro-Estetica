@@ -1,17 +1,29 @@
 @page
 @model AestheticCenter.Web.Pages.Gallery.IndexModel
+@using AestheticCenter.Web.Pages.Gallery
 @{
     ViewData["Title"] = "Galería de Tratamientos y Masajes";
-    ViewData["Description"] = "Galería de tratamientos faciales y masajes realizados por Patricia en su centro de estética de Montevideo. Mirá los resultados reales.";
+    ViewData["Description"] = $"Fotos y videos de tratamientos faciales, masajes y del centro de estética de Patricia en {SiteInfo.Barrio}, {SiteInfo.Ciudad}. Mirá los resultados reales.";
+    var elementos = IndexModel.Elementos;
 }
 
 <style>
     .gallery-item {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: #000;
         overflow: hidden;
         border-radius: 20px;
         position: relative;
         cursor: pointer;
         height: 300px;
+    }
+
+    .gallery-item:focus-visible {
+        outline: 3px solid var(--bs-primary, #c2185b);
+        outline-offset: 3px;
     }
 
     .gallery-img {
@@ -21,25 +33,81 @@
         transition: transform 0.5s ease;
     }
 
-    .gallery-item:hover .gallery-img {
-        transform: scale(1.1);
-    }
-
     .gallery-overlay {
         position: absolute;
         bottom: 0;
         left: 0;
         right: 0;
-        background: linear-gradient(transparent, rgba(0,0,0,0.6));
+        background: linear-gradient(transparent, rgba(0,0,0,0.65));
         color: white;
         padding: 20px;
+        text-align: left;
         opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    /* Los videos muestran siempre su título, para que se note que son videos. */
+    .gallery-item.es-video .gallery-overlay { opacity: 1; }
+
+    /* El play va centrado en la tarjeta, lejos del título de abajo. */
+    .gallery-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3rem;
+        color: white;
+        opacity: 0.85;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        pointer-events: none;
         transition: opacity 0.3s ease;
     }
 
-    .gallery-item:hover .gallery-overlay {
-        opacity: 1;
+    @@media (hover: hover) {
+        .gallery-item:hover .gallery-img { transform: scale(1.08); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item.es-video:hover .gallery-play { opacity: 0; }
     }
+
+    /* En pantallas táctiles no hay hover: los textos van siempre visibles. */
+    @@media (hover: none) {
+        .gallery-overlay { opacity: 1; }
+    }
+
+    /* Visor en pantalla completa */
+    .visor .modal-content { background: rgba(10, 10, 10, 0.96); border: 0; }
+    .visor-medio {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: calc(100vh - 140px);
+        height: calc(100dvh - 140px);
+        touch-action: pan-y;
+    }
+    .visor-medio img,
+    .visor-medio video {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+    }
+    .visor-flecha {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.15);
+        color: white;
+        font-size: 1.5rem;
+        z-index: 2;
+    }
+    .visor-flecha:hover { background: rgba(255,255,255,0.3); }
+    .visor-flecha.anterior { left: 12px; }
+    .visor-flecha.siguiente { right: 12px; }
 </style>
 
 <div class="container py-5">
@@ -50,83 +118,150 @@
     </div>
 
     <div class="row g-4">
-        <!-- Imagen Real -->
-        <div class="col-md-4">
-            <div class="gallery-item shadow-sm">
-                <img src="~/images/gallery/work-1.jpg" class="gallery-img" alt="Tratamiento de Limpieza" width="720" height="1640" loading="lazy" asp-append-version="true" />
-                <div class="gallery-overlay">
-                    <h5 class="mb-0">Limpieza Facial</h5>
-                    <small>Resultados inmediatos</small>
-                </div>
+        @for (var i = 0; i < elementos.Count; i++)
+        {
+            var e = elementos[i];
+            <div class="col-md-4">
+                <button type="button" class="gallery-item shadow-sm @(e.EsVideo ? "es-video" : "")"
+                        data-indice="@i" aria-label="Ver en grande: @e.Titulo">
+                    @if (e.EsVideo)
+                    {
+                        @* Sin controles en la grilla: la tarjeta abre el visor, que
+                           es donde se mira con sonido. En computadora arranca la
+                           vista previa al pasar el mouse. *@
+                        <video class="gallery-img" muted loop playsinline preload="metadata"
+                               poster="@Url.Content("~/" + e.Poster)" aria-label="@e.Alt">
+                            <source src="@Url.Content("~/" + e.Archivo)" type="video/mp4">
+                        </video>
+                        <i class="bi bi-play-circle-fill gallery-play" aria-hidden="true"></i>
+                    }
+                    else
+                    {
+                        <img src="~/@e.Archivo" class="gallery-img" alt="@e.Alt"
+                             width="@e.Ancho" height="@e.Alto" loading="lazy" asp-append-version="true" />
+                    }
+                    <span class="gallery-overlay">
+                        <span class="d-block h5 mb-0">@e.Titulo</span>
+                        <small>@e.Subtitulo</small>
+                    </span>
+                </button>
             </div>
-        </div>
+        }
+    </div>
+</div>
 
-        <!-- Vídeo 1: Masaje -->
-        <div class="col-md-4">
-            <div class="gallery-item shadow-sm position-relative">
-                <video class="gallery-img" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
-                    <source src="~/videos/video-1.mp4" type="video/mp4">
-                    Tu navegador no soporta vídeos.
-                </video>
-                <div class="gallery-overlay" style="opacity: 1; background: rgba(0,0,0,0.15);">
-                    <div class="position-absolute top-50 start-50 translate-middle">
-                        <i class="bi bi-play-circle-fill fs-1 text-white opacity-75"></i>
-                    </div>
-                    <div class="position-absolute bottom-0 start-0 p-3 text-white">
-                        <h5 class="mb-0">Masaje Relajante</h5>
-                        <small>Bienestar profundo</small>
-                    </div>
-                </div>
+<!-- Visor en pantalla completa -->
+<div class="modal fade visor" id="visor" tabindex="-1" aria-label="Galería en pantalla completa" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content text-white">
+            <div class="d-flex justify-content-between align-items-center px-3 pt-3">
+                <span class="small opacity-75" id="visor-contador"></span>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
-        </div>
-
-        <!-- Vídeo 2: Maderoterapia/Tratamiento -->
-        <div class="col-md-4">
-            <div class="gallery-item shadow-sm position-relative">
-                <video class="gallery-img" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
-                    <source src="~/videos/video-2.mp4" type="video/mp4">
-                    Tu navegador no soporta vídeos.
-                </video>
-                <div class="gallery-overlay" style="opacity: 1; background: rgba(0,0,0,0.15);">
-                    <div class="position-absolute top-50 start-50 translate-middle">
-                        <i class="bi bi-play-circle-fill fs-1 text-white opacity-75"></i>
-                    </div>
-                    <div class="position-absolute bottom-0 start-0 p-3 text-white">
-                        <h5 class="mb-0">Tratamiento Corporal</h5>
-                        <small>Técnicas avanzadas</small>
-                    </div>
-                </div>
+            <div class="position-relative flex-grow-1 px-3 py-2">
+                <button type="button" class="visor-flecha anterior" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
+                <div class="visor-medio" id="visor-medio"></div>
+                <button type="button" class="visor-flecha siguiente" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></button>
             </div>
-        </div>
-
-        <!-- Imagen: el consultorio -->
-        <div class="col-md-4">
-            <div class="gallery-item shadow-sm">
-                <img src="~/images/gallery/consultorio.jpg" class="gallery-img" alt="Consultorio de Pati C Estética en Pocitos" width="1536" height="2040" loading="lazy" asp-append-version="true" />
-                <div class="gallery-overlay">
-                    <h5 class="mb-0">Nuestro consultorio</h5>
-                    <small>Un espacio pensado para tu bienestar</small>
-                </div>
-            </div>
-        </div>
-
-        <!-- Vídeo 3: el local -->
-        <div class="col-md-4">
-            <div class="gallery-item shadow-sm position-relative">
-                <video class="gallery-img" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
-                    <source src="~/videos/local.mp4" type="video/mp4">
-                    Tu navegador no soporta vídeos.
-                </video>
-                <div class="gallery-overlay" style="opacity: 1; background: rgba(0,0,0,0.15);">
-                    <div class="position-absolute top-50 start-50 translate-middle">
-                        <i class="bi bi-play-circle-fill fs-1 text-white opacity-75"></i>
-                    </div>
-                    <div class="position-absolute bottom-0 start-0 p-3 text-white">
-                        <h5 class="mb-0">Nuestro local</h5>
-                        <small>Conocé el espacio en Pocitos</small>
-                    </div>
-                </div>
+            <div class="text-center pb-4 px-3">
+                <div class="h5 mb-0" id="visor-titulo"></div>
+                <small class="opacity-75" id="visor-subtitulo"></small>
             </div>
         </div>
     </div>
 </div>
+
+@* Datos para Google Imágenes y Videos. El "!" desactiva el tag helper de
+   script, igual que en el layout, para que no reescriba el contenido. *@
+<!script type="application/ld+json">@Html.Raw(IndexModel.JsonLd())</!script>
+
+@section Scripts {
+<script>
+(function () {
+    @* Como JSON y no con @e.Titulo dentro de comillas: Razor escapa para HTML,
+       y en el visor "é" se habría visto como "&#xE9;". *@
+    const elementos = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(elementos.Select(e => new
+    {
+        video = e.EsVideo,
+        src = Url.Content("~/" + e.Archivo),
+        poster = e.Poster is null ? "" : Url.Content("~/" + e.Poster),
+        alt = e.Alt,
+        titulo = e.Titulo,
+        subtitulo = e.Subtitulo,
+    })));
+
+    const modalEl = document.getElementById('visor');
+    const modal = new bootstrap.Modal(modalEl);
+    const medio = document.getElementById('visor-medio');
+    const titulo = document.getElementById('visor-titulo');
+    const subtitulo = document.getElementById('visor-subtitulo');
+    const contador = document.getElementById('visor-contador');
+    let actual = 0;
+
+    function pausar() {
+        medio.querySelectorAll('video').forEach(v => v.pause());
+    }
+
+    function mostrar(indice) {
+        pausar();
+        actual = (indice + elementos.length) % elementos.length;
+        const e = elementos[actual];
+        medio.replaceChildren();
+        let nodo;
+        if (e.video) {
+            nodo = document.createElement('video');
+            nodo.src = e.src;
+            nodo.poster = e.poster;
+            nodo.controls = true;
+            nodo.playsInline = true;
+            nodo.autoplay = true;
+            nodo.setAttribute('aria-label', e.alt);
+        } else {
+            nodo = document.createElement('img');
+            nodo.src = e.src;
+            nodo.alt = e.alt;
+        }
+        medio.appendChild(nodo);
+        titulo.textContent = e.titulo;
+        subtitulo.textContent = e.subtitulo;
+        contador.textContent = (actual + 1) + ' de ' + elementos.length;
+    }
+
+    document.querySelectorAll('.gallery-item').forEach(tarjeta => {
+        tarjeta.addEventListener('click', () => {
+            mostrar(parseInt(tarjeta.dataset.indice, 10));
+            modal.show();
+        });
+
+        // Vista previa del video al pasar el mouse, solo donde hay mouse.
+        const video = tarjeta.querySelector('video');
+        if (video && window.matchMedia('(hover: hover)').matches) {
+            tarjeta.addEventListener('mouseenter', () => video.play().catch(() => {}));
+            tarjeta.addEventListener('mouseleave', () => video.pause());
+        }
+    });
+
+    modalEl.querySelector('.anterior').addEventListener('click', () => mostrar(actual - 1));
+    modalEl.querySelector('.siguiente').addEventListener('click', () => mostrar(actual + 1));
+
+    // Al cerrar se pausa y se vacía, para que el video no siga sonando.
+    modalEl.addEventListener('hidden.bs.modal', () => { pausar(); medio.replaceChildren(); });
+
+    document.addEventListener('keydown', ev => {
+        if (!modalEl.classList.contains('show')) return;
+        if (ev.key === 'ArrowLeft') mostrar(actual - 1);
+        if (ev.key === 'ArrowRight') mostrar(actual + 1);
+    });
+
+    // Deslizar el dedo para pasar de una a otra.
+    let inicioX = null;
+    medio.addEventListener('touchstart', ev => { inicioX = ev.touches[0].clientX; }, { passive: true });
+    medio.addEventListener('touchend', ev => {
+        if (inicioX === null) return;
+        const dx = ev.changedTouches[0].clientX - inicioX;
+        if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+        inicioX = null;
+    });
+})();
+</script>
+}
