@@ -98,5 +98,35 @@
                 </div>
             </div>
         </div>
+
+        <!-- Imagen: el consultorio -->
+        <div class="col-md-4">
+            <div class="gallery-item shadow-sm">
+                <img src="~/images/gallery/consultorio.jpg" class="gallery-img" alt="Consultorio de Pati C Estética en Pocitos" width="1536" height="2040" loading="lazy" asp-append-version="true" />
+                <div class="gallery-overlay">
+                    <h5 class="mb-0">Nuestro consultorio</h5>
+                    <small>Un espacio pensado para tu bienestar</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vídeo 3: el local -->
+        <div class="col-md-4">
+            <div class="gallery-item shadow-sm position-relative">
+                <video class="gallery-img" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
+                    <source src="~/videos/local.mp4" type="video/mp4">
+                    Tu navegador no soporta vídeos.
+                </video>
+                <div class="gallery-overlay" style="opacity: 1; background: rgba(0,0,0,0.15);">
+                    <div class="position-absolute top-50 start-50 translate-middle">
+                        <i class="bi bi-play-circle-fill fs-1 text-white opacity-75"></i>
+                    </div>
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white">
+                        <h5 class="mb-0">Nuestro local</h5>
+                        <small>Conocé el espacio en Pocitos</small>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
