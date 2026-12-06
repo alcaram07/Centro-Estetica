@@ -35,6 +35,14 @@ public static class SiteInfo
     /// </summary>
     public static readonly bool ReservaOnlineActiva = false;
 
+    /// <summary>
+    /// Abre en Google Maps la ficha del negocio, con sus opiniones. Busca por el
+    /// nombre tal como figura en la ficha y la dirección: si cualquiera de los
+    /// dos cambia, actualizar acá.
+    /// </summary>
+    public static readonly string OpinionesGoogleUrl =
+        "https://www.google.com/maps/search/?api=1&query=Pati.C.Estetica+Av+Gral+Rivera+2412+Montevideo";
+
     public static readonly string Barrio = "Pocitos";
     public static readonly string Ciudad = "Montevideo";
     public static readonly string CodigoPostal = "11300";

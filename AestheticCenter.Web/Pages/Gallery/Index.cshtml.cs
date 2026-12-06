@@ -45,11 +45,11 @@ public class IndexModel : PageModel
             $"Tratamiento corporal con masaje en el centro de estética de Pati C, {SiteInfo.Barrio}",
             476, 848, new DateOnly(2026, 4, 21)),
         new(false, "images/gallery/consultorio.jpg", null,
-            "Nuestro consultorio", "Un espacio pensado para tu bienestar",
+            "Mi consultorio", "Un espacio pensado para tu bienestar",
             $"Consultorio de Pati C Estética en {SiteInfo.Barrio}, con camilla y lámpara de aumento",
             1536, 2040, new DateOnly(2026, 12, 4)),
         new(true, "videos/local.mp4", "images/gallery/local-poster.jpg",
-            "Nuestro local", $"Conocé el espacio en {SiteInfo.Barrio}",
+            "El local", $"Conocé el espacio en {SiteInfo.Barrio}",
             $"Recorrido por el local de Pati C Estética en {SiteInfo.Barrio}, {SiteInfo.Ciudad}",
             478, 850, new DateOnly(2026, 12, 4)),
     ];

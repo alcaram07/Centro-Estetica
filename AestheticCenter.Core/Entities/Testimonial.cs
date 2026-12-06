@@ -15,8 +15,8 @@ public class Testimonial
     [StringLength(80)]
     public string ClientName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Contanos tu experiencia.")]
-    [StringLength(500, MinimumLength = 10, ErrorMessage = "Contanos un poco más (al menos 10 caracteres).")]
+    [Required(ErrorMessage = "Contame tu experiencia.")]
+    [StringLength(500, MinimumLength = 10, ErrorMessage = "Contame un poco más (al menos 10 caracteres).")]
     public string Text { get; set; } = string.Empty;
 
     [Range(1, 5)]

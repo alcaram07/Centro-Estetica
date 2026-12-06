@@ -223,10 +223,15 @@
                 </div>
                 <div class="col-md-6 text-center text-md-end footer-links">
                     <a href="https://instagram.com/pati.c.estetica" target="_blank" class="me-3">Instagram</a>
-                    <a asp-page="/Privacy" class="me-3">Privacidad</a>
                     @* Sin mail propio: todo el contacto del negocio pasa por WhatsApp,
                        igual que el resto del sitio. *@
                     <a href="@Sitio.WhatsAppCon("Hola Patricia, quiero consultar sobre los servicios")" target="_blank" rel="noopener">Contacto</a>
+                    @* La entrada al panel va acá y no en la barra: sin reservas
+                       online, una clienta no tiene para qué iniciar sesión. *@
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Login" class="ms-3" rel="nofollow">Acceso</a>
+                    }
                 </div>
             </div>
         </div>

@@ -27,18 +27,7 @@
       border-color: var(--rosa);
       transform: translateY(-3px);
     }
-    .service-card.featured {
-      border-color: var(--rosa);
-      background: linear-gradient(135deg, #fff 50%, var(--rosa-light));
-      box-shadow: 0 4px 15px rgba(194, 82, 122, 0.1);
-    }
-
     .service-info { flex: 1; }
-    .service-tag {
-      font-size: 10px; text-transform: uppercase;
-      letter-spacing: 1.5px; color: var(--rosa);
-      margin-bottom: 10px; display: block;
-    }
     .service-card h3 {
       font-family: 'Playfair Display', serif;
       font-size: 22px; color: var(--ciruela);
@@ -78,7 +67,7 @@
 <div class="container py-5">
     <div class="text-center mb-5">
         <span class="section-label">Lo que ofrezco</span>
-        <h2 class="section-title">Nuestros servicios</h2>
+        <h2 class="section-title">Mis servicios</h2>
         <p class="section-sub">Descubrí los tratamientos pensados para tu bienestar</p>
     </div>
 
@@ -86,24 +75,16 @@
         @if (!Model.Services.Any())
         {
             <div class="col-12 text-center py-5">
-                <p class="text-muted">Aún no hay servicios disponibles. Vuelve pronto.</p>
+                <p class="text-muted">Aún no hay servicios disponibles. Volvé pronto.</p>
             </div>
         }
         else
         {
             @foreach (var service in Model.Services)
             {
-                // Marcamos como "destacado" el primer servicio o uno específico
-                var isFeatured = service.Name.Contains("Facial");
-                
                 <div class="col-lg-6">
-                    <div class="service-card @(isFeatured ? "featured" : "") shadow-sm">
+                    <div class="service-card shadow-sm">
                         <div class="service-info">
-                            @if (isFeatured) {
-                                <span class="service-tag">⭐ Más solicitado</span>
-                            } else {
-                                <span class="service-tag">Tratamiento</span>
-                            }
                             @{ var pagina = $"/Services/{AestheticCenter.Web.Slug.Desde(service.Name)}"; }
                             <h3>
                                 <a href="@pagina" class="service-link">@service.Name</a>

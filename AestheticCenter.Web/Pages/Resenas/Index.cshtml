@@ -17,14 +17,14 @@
         <div class="text-center mb-4">
             <span class="section-label">Tu experiencia</span>
             <h1 class="section-title">Dejá tu reseña</h1>
-            <p class="section-sub">Contanos cómo te fue. Se publica en la web una vez que Patricia la revisa.</p>
+            <p class="section-sub">Contame cómo te fue. La publico en la web después de leerla.</p>
         </div>
 
         @if (Model.Enviada)
         {
             <div class="alert alert-success text-center" role="alert">
                 <i class="bi bi-check-circle-fill fs-3 d-block mb-2"></i>
-                ¡Gracias por tu reseña! Se va a publicar apenas Patricia la revise.
+                ¡Gracias por tu reseña! La voy a publicar apenas la lea.
             </div>
         }
         else
@@ -57,7 +57,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Resena.Text" class="form-label">Tu experiencia</label>
-                    <textarea asp-for="Resena.Text" class="form-control" rows="5" placeholder="Contanos qué tratamiento te hiciste y cómo te sentiste..."></textarea>
+                    <textarea asp-for="Resena.Text" class="form-control" rows="5" placeholder="Contame qué tratamiento te hiciste y cómo te sentiste..."></textarea>
                     <span asp-validation-for="Resena.Text" class="text-danger"></span>
                 </div>
 
