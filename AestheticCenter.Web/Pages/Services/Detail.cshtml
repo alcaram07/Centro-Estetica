@@ -25,27 +25,10 @@
         .Split("\n\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 }
 
-<style>
-    .detalle-wrap { max-width: 760px; margin: 0 auto; }
-    .detalle-volver {
-      font-size: 13px; color: var(--text-mid);
-      text-decoration: none; display: inline-block; margin-bottom: 18px;
-    }
-    .detalle-volver:hover { color: var(--rosa); }
-    .detalle-dur {
-      display: inline-block; font-size: 13px; color: #b09090;
-      border: 0.5px solid var(--border); border-radius: 18px;
-      padding: 5px 16px; margin-bottom: 26px;
-    }
-    .detalle-texto p { font-size: 16px; color: var(--text-soft); line-height: 1.75; margin-bottom: 18px; }
-    .detalle-corto { font-size: 17px; color: var(--text-mid); line-height: 1.7; }
-</style>
-
 <div class="container py-5">
     <div class="detalle-wrap">
-        <a asp-page="/Services/Index" class="detalle-volver">← Todos los servicios</a>
+        <a asp-page="/Services/Index" class="detalle-volver">Volver a todos los servicios</a>
 
-        <span class="section-label">Tratamiento</span>
         <h1 class="section-title mb-3">@nombre</h1>
 
         <div class="detalle-dur">@Model.Servicio.DurationMinutes minutos</div>
@@ -70,7 +53,7 @@
            lado para consultar terminaba en el mismo lugar. *@
         <div class="mt-5">
             <a href="@Sitio.WhatsAppCon($"Hola Patricia! Quiero reservar hora para {nombre}.")"
-               target="_blank" rel="noopener" class="btn btn-primary btn-lg rounded-pill px-4">
+               target="_blank" rel="noopener" class="btn btn-primary btn-lg">
                 <i class="bi bi-whatsapp"></i> Reservar por WhatsApp
             </a>
         </div>

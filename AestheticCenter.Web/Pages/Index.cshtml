@@ -32,326 +32,158 @@
     };
 }
 
-<style>
-    .hero {
-      text-align: center;
-      padding: 88px 48px 72px;
-      background: linear-gradient(160deg, var(--nude) 0%, var(--rosa-light) 55%, var(--nude-mid) 100%);
-      position: relative; overflow: hidden;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(252,233,240,0.8);
-      color: #a83060;
-      font-size: 12px; border-radius: 20px;
-      padding: 6px 18px;
-      letter-spacing: 1.5px; text-transform: uppercase;
-      margin-bottom: 24px;
-      border: 0.5px solid rgba(194,82,122,.2);
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      /* El titular es mas largo que el anterior: el minimo baja a 34px para que
-         "Cosmetologia" no desborde en pantallas angostas. */
-      font-size: clamp(34px, 5.5vw, 60px);
-      font-weight: 400;
-      color: var(--ciruela);
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -0.5px;
-    }
-    .hero h1 em { font-style: italic; color: var(--rosa); }
-
-    .hero p {
-      font-size: 18px; color: var(--text-mid);
-      max-width: 520px; margin: 0 auto 40px;
-      line-height: 1.7;
-    }
-    .hero .hero-lead {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px; font-style: italic;
-      color: var(--rosa); margin-bottom: 12px;
-    }
-
-    .hero-pills {
-      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-      margin-top: 40px;
-    }
-    .hero-pill {
-      background: rgba(255,255,255,0.7);
-      border: 0.5px solid var(--border);
-      border-radius: 20px; padding: 6px 18px;
-      font-size: 13px; color: var(--text-mid);
-    }
-
-    .feat-card {
-      background: var(--white); border: 0.5px solid var(--border);
-      border-radius: 20px; padding: 32px 28px; text-align: center;
-      height: 100%;
-    }
-    .feat-icon {
-      width: 56px; height: 56px; border-radius: 50%;
-      margin: 0 auto 20px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-    }
-    .icon-pink   { background: var(--rosa-light); }
-    .icon-peach  { background: var(--nude-mid); }
-    .icon-lilac  { background: #eeddef; }
-
-    .about {
-      background: var(--white);
-      border-radius: 24px;
-    }
-    .about-photo {
-      aspect-ratio: 3/4;
-      background: linear-gradient(135deg, var(--rosa-light) 0%, var(--nude-mid) 100%);
-      border-radius: 24px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-soft);
-    }
-
-    .testi-card {
-      background: var(--white); border-radius: 18px;
-      padding: 24px; border: 0.5px solid var(--border);
-      height: 100%;
-    }
-    .testi-stars { color: #f5a623; font-size: 15px; margin-bottom: 12px; }
-
-    .loc-list li {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 10px 0; color: var(--text-mid);
-      border-bottom: 0.5px solid var(--border);
-    }
-    .loc-list li:last-child { border-bottom: none; }
-    .loc-list i { color: var(--rosa); font-size: 18px; line-height: 1.5; }
-    .loc-list a { color: var(--text-mid); text-decoration: none; }
-    .loc-list a:hover { color: var(--rosa); }
-    .loc-map-link {
-      display: inline-block; margin-left: 8px;
-      font-size: 13px; color: var(--rosa) !important;
-      border-bottom: 0.5px solid var(--rosa);
-    }
-
-    .loc-card {
-      background: var(--rosa-light);
-      border-radius: 20px; padding: 28px;
-    }
-    .loc-services li {
-      padding: 8px 0; color: var(--text-mid);
-      border-bottom: 0.5px solid rgba(194,82,122,.15);
-    }
-    .loc-services li:last-child { border-bottom: none; }
-
-    .cta-final {
-      background: var(--ciruela); color: #fff;
-      border-radius: 30px;
-      padding: 80px 48px;
-    }
-
-    .faq-item {
-      background: var(--white); border: 0.5px solid var(--border);
-      border-radius: 16px; padding: 24px 28px; margin-bottom: 16px;
-    }
-    .faq-item h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 19px; color: var(--ciruela); margin-bottom: 10px;
-    }
-    .faq-item p { color: var(--text-mid); margin-bottom: 0; line-height: 1.7; }
-</style>
-
-<!-- HERO -->
-<section class="hero">
-    <span class="hero-badge">Patricia · Esteticista & Cosmetóloga · @SiteInfo.Barrio</span>
-    @* El h1 nombra el rubro como lo busca la gente ("centro de estética"), no
-       solo como se describe el negocio a sí mismo. *@
-    <h1>Centro de <em>Estética</em><br>en @SiteInfo.Ciudad</h1>
-    <p class="hero-lead">Tu piel merece lo mejor.</p>
-    <p>Centro de estética y cosmetología en @SiteInfo.Barrio: tratamientos faciales, masajes y cuidado personalizado. Porque cada piel tiene su historia.</p>
-    <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a asp-page="/Services/Index" class="btn btn-primary btn-lg">Ver servicios</a>
-        @* El texto acompaña al mensaje que se abre: si el chat arranca pidiendo
-           hora, el botón no puede invitar solo a "hablar". *@
-        <a href="@Sitio.WhatsAppCon("Hola Patricia! Quiero reservar hora.")" target="_blank" rel="noopener"
-           class="btn btn-outline-secondary btn-lg" style="display:inline-flex;align-items:center;gap:8px;">
-            <i class="bi bi-whatsapp"></i> Reservar por WhatsApp
-        </a>
-    </div>
-    <div class="hero-pills">
-        <span class="hero-pill">✦ Masajes estéticos</span>
-        <span class="hero-pill">✦ Tratamientos faciales</span>
-        <span class="hero-pill">✦ Atención personalizada</span>
+<section class="portada">
+    <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7">
+                @* El h1 nombra el rubro como lo busca la gente ("centro de
+                   estética") y el barrio, que es la búsqueda que falta ganar. *@
+                <h1>Centro de estética en @SiteInfo.Barrio, @SiteInfo.Ciudad</h1>
+                <p class="portada-intro">Soy Patricia, esteticista y cosmetóloga. Hago tratamientos faciales y masajes, con cita previa.</p>
+                <ul class="portada-datos">
+                    @if (Sitio.TieneDireccion)
+                    {
+                        <li>@Sitio.Direccion</li>
+                    }
+                    @if (SiteInfo.TieneHorarios)
+                    {
+                        <li>@SiteInfo.Horarios</li>
+                    }
+                </ul>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="@Sitio.WhatsAppCon("Hola Patricia! Quiero reservar hora.")" target="_blank" rel="noopener"
+                       class="btn btn-primary btn-lg">
+                        <i class="bi bi-whatsapp"></i> Reservar por WhatsApp
+                    </a>
+                    <a asp-page="/Services/Index" class="btn btn-outline-secondary btn-lg">Ver servicios</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <img src="~/images/gallery/consultorio.jpg" class="portada-foto" width="1536" height="2040"
+                     alt="Consultorio de Pati C Estética en @SiteInfo.Barrio, con camilla y lámpara de aumento"
+                     fetchpriority="high" asp-append-version="true" />
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- FEATURES -->
-<div class="container py-5 mt-4">
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="feat-card shadow-sm">
-                <div class="feat-icon icon-pink">✨</div>
-                <h3 class="section-title fs-4">Tratamientos premium</h3>
-                <p class="text-muted">Productos de alta gama y técnicas de última generación para resultados visibles.</p>
-            </div>
+@if (Model.Servicios.Count > 0)
+{
+    <section class="bloque bloque-salvia">
+        <div class="container">
+            <h2 class="section-title">Tratamientos</h2>
+            <partial name="_ListaServicios" model="Model.Servicios" />
         </div>
-        <div class="col-md-4">
-            <div class="feat-card shadow-sm">
-                <div class="feat-icon icon-peach">📅</div>
-                <h3 class="section-title fs-4">Turnos fáciles</h3>
-                <p class="text-muted">Elegí tu tratamiento y escribime por WhatsApp: coordinamos el día y la hora que mejor te queden.</p>
+    </section>
+}
+
+<section class="bloque">
+    <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-md-5 col-lg-4">
+                <img src="~/images/patricia.jpg" alt="Patricia" class="portada-foto" width="1023" height="1537" loading="lazy" asp-append-version="true" />
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="feat-card shadow-sm">
-                <div class="feat-icon icon-lilac">🌸</div>
-                <h3 class="section-title fs-4">Atención única</h3>
-                <p class="text-muted">Cada piel es distinta: adapto cada tratamiento a vos.</p>
+            <div class="col-md-7 col-lg-8 texto-corrido">
+                <h2 class="section-title mb-3">Hola, soy Patricia</h2>
+                <p>Soy esteticista y cosmetóloga, con años de experiencia cuidando la piel de mis clientas en @SiteInfo.Ciudad.</p>
+                <p class="mb-4">Cada piel es distinta, así que adapto cada tratamiento a vos.</p>
+                <a asp-page="/Gallery/Index">Ver fotos y videos del consultorio</a>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<!-- SOBRE MÍ -->
-<div class="container py-5">
-    <div class="about p-4 p-lg-5 shadow-sm">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-5">
-                <div class="about-photo shadow">
-                    <img src="~/images/patricia.jpg" alt="Patricia" class="img-fluid rounded-24" style="object-fit: cover; width: 100%; height: 100%;" width="1023" height="1537" loading="lazy" asp-append-version="true" />
-                </div>
-            </div>
-            <div class="col-lg-7">
-                <span class="section-label">Sobre mí</span>
-                <h2 class="section-title mb-4">Hola, soy Patricia</h2>
-                <p class="lead text-muted mb-4">Soy esteticista y cosmetóloga, con años de experiencia cuidando la piel de mis clientas en Montevideo.</p>
-                <p class="text-muted mb-4">Me apasiona lo que hago porque creo que el bienestar exterior es un reflejo del interior. Cada tratamiento está pensado de manera personalizada.</p>
-                <div class="d-flex flex-wrap gap-2 mt-4">
-                    <span class="badge bg-rosa-light text-rosa rounded-pill px-3 py-2">Esteticista certificada</span>
-                    <span class="badge bg-rosa-light text-rosa rounded-pill px-3 py-2">Cosmetóloga</span>
-                    <span class="badge bg-rosa-light text-rosa rounded-pill px-3 py-2">Montevideo, UY</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- TESTIMONIOS -->
-<section class="bg-rosa-light py-5 mt-5">
-    <div class="container py-5">
-        <div class="text-center mb-5">
-            <span class="section-label">Lo que dicen</span>
-            <h2 class="section-title">Opiniones de clientas</h2>
-        </div>
+<section class="bloque">
+    <div class="container">
+        <h2 class="section-title mb-4">Opiniones de clientas</h2>
         @* Solo reseñas reales, aprobadas desde el panel. Sin ninguna, quedan
            los enlaces: no se publican opiniones de ejemplo. *@
         @if (Model.Testimonios.Count > 0)
         {
-            <div class="row g-4 justify-content-center">
+            <div class="row g-4 mb-4">
                 @foreach (var testimonio in Model.Testimonios)
                 {
                     <div class="col-md-4">
-                        <div class="testi-card shadow-sm">
-                            <div class="testi-stars">@string.Concat(Enumerable.Repeat("★", testimonio.Rating))@string.Concat(Enumerable.Repeat("☆", 5 - testimonio.Rating))</div>
-                            <p class="fst-italic text-muted">"@testimonio.Text"</p>
-                            <div class="fw-bold mt-3">— @testimonio.ClientName</div>
-                        </div>
+                        <figure class="opinion">
+                            <div class="opinion-estrellas">@string.Concat(Enumerable.Repeat("★", testimonio.Rating))@string.Concat(Enumerable.Repeat("☆", 5 - testimonio.Rating))</div>
+                            <blockquote><p>@testimonio.Text</p></blockquote>
+                            <figcaption>@testimonio.ClientName</figcaption>
+                        </figure>
                     </div>
                 }
             </div>
         }
-        <div class="d-flex justify-content-center gap-3 flex-wrap @(Model.Testimonios.Count > 0 ? "mt-5" : "")">
+        <div class="d-flex gap-3 flex-wrap">
             <a href="@SiteInfo.OpinionesGoogleUrl" target="_blank" rel="noopener" class="btn btn-primary">
                 <i class="bi bi-google"></i> Ver opiniones en Google
             </a>
-            <a asp-page="/Resenas/Index" class="btn btn-outline-secondary">
-                <i class="bi bi-pencil-square"></i> Dejar mi reseña
-            </a>
+            <a asp-page="/Resenas/Index" class="btn btn-outline-secondary">Dejar mi reseña</a>
         </div>
     </div>
 </section>
 
-<!-- UBICACION -->
-<div class="container py-5">
-    <div class="about p-4 p-lg-5 shadow-sm">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <span class="section-label">Dónde estoy</span>
-                <h2 class="section-title mb-4">Centro de estética en @SiteInfo.Barrio, @SiteInfo.Ciudad</h2>
-                <p class="text-muted mb-4">
+<section class="bloque">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <h2 class="section-title mb-3">Cómo llegar</h2>
+                <p class="text-muted">
                     Atiendo con cita previa en @SiteInfo.Barrio, @SiteInfo.Ciudad. Si buscás una
                     esteticista y cosmetóloga cerca tuyo, escribime por WhatsApp y coordinamos
                     el horario que mejor te venga.
                 </p>
-                <ul class="loc-list list-unstyled mb-0">
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                <ul class="datos">
                     <li>
-                        <i class="bi bi-geo-alt"></i>
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
                         @if (Sitio.TieneDireccion)
                         {
                             <span>
-                                @Sitio.Direccion · @SiteInfo.Barrio, @SiteInfo.Ciudad
-                                <a href="@Sitio.MapaUrl" target="_blank" rel="noopener" class="loc-map-link">Cómo llegar</a>
+                                @Sitio.Direccion, @SiteInfo.Barrio, @SiteInfo.Ciudad.
+                                <a href="@Sitio.MapaUrl" target="_blank" rel="noopener">Abrir el mapa</a>
                             </span>
                         }
                         else
                         {
-                            <span>@SiteInfo.Barrio, @SiteInfo.Ciudad · Dirección exacta por WhatsApp</span>
+                            <span>@SiteInfo.Barrio, @SiteInfo.Ciudad. Te paso la dirección exacta por WhatsApp.</span>
                         }
                     </li>
                     <li>
-                        <i class="bi bi-clock"></i>
+                        <i class="bi bi-clock" aria-hidden="true"></i>
                         @if (SiteInfo.TieneHorarios)
                         {
                             <span>@SiteInfo.Horarios</span>
                         }
                         else
                         {
-                            <span>Turnos con cita previa · Consultá disponibilidad</span>
+                            <span>Turnos con cita previa</span>
                         }
                     </li>
                     <li>
-                        <i class="bi bi-whatsapp"></i>
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
                         <a href="@Sitio.WhatsAppCon("Hola Patricia! Quiero reservar hora.")" target="_blank" rel="noopener">@Sitio.TelefonoVisible</a>
                     </li>
                 </ul>
             </div>
-            <div class="col-lg-5">
-                <div class="loc-card">
-                    <h3 class="fs-5 mb-3">Servicios destacados</h3>
-                    @* Los nombres salen de los servicios cargados en el panel:
-                       es por estos términos que buscan las clientas. *@
-                    <ul class="list-unstyled mb-4 loc-services">
-                        @foreach (var servicio in Catalogo.Nombres)
-                        {
-                            <li>@servicio</li>
-                        }
-                    </ul>
-                    <a asp-page="/Services/Index" class="btn btn-primary w-100">Ver todos los servicios</a>
-                </div>
-            </div>
         </div>
     </div>
-</div>
+</section>
 
-<!-- PREGUNTAS FRECUENTES -->
-<div class="container py-5">
-    <div class="text-center mb-5">
-        <span class="section-label">Dudas frecuentes</span>
-        <h2 class="section-title">Preguntas frecuentes</h2>
-    </div>
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
+<section class="bloque">
+    <div class="container">
+        <div class="texto-corrido">
+            <h2 class="section-title mb-3">Preguntas frecuentes</h2>
             @foreach (var (pregunta, respuesta) in preguntas)
             {
-                <div class="faq-item">
+                <div class="pregunta">
                     <h3>@pregunta</h3>
                     <p>@respuesta</p>
                 </div>
             }
         </div>
     </div>
-</div>
+</section>
 
 @* FAQPage: el contenido tiene que coincidir con lo que se ve arriba, es
    requisito de Google para mostrar estas preguntas como resultado
@@ -367,16 +199,3 @@
   ]
 }
 </!script>
-
-<!-- CTA FINAL -->
-<div class="container py-5">
-    <section class="cta-final text-center shadow">
-        <h2 class="section-title text-white mb-3">¿Lista para tu próximo turno?</h2>
-        <p class="lead mb-5 opacity-75 text-white">Elegí tu tratamiento y escribime por WhatsApp. ¡Te espero!</p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a asp-page="/Services/Index" class="btn btn-light btn-lg rounded-pill px-5 text-ciruela fw-bold">Ver tratamientos</a>
-            <a href="@Sitio.WhatsAppCon("Hola Patricia! Quiero reservar hora.")" target="_blank" rel="noopener"
-               class="btn btn-outline-light btn-lg rounded-pill px-5">Reservar por WhatsApp</a>
-        </div>
-    </section>
-</div>

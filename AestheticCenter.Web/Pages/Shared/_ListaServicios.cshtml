@@ -1,0 +1,33 @@
+@* La carta de tratamientos, compartida por la portada y /Services.
+   "Nivel" es el nivel del encabezado: h2 bajo un h1, h3 bajo un h2. *@
+@model IEnumerable<AestheticCenter.Core.Entities.Service>
+@inject AestheticCenter.Web.SiteSettingsProvider Sitio
+@{
+    var nivel = ViewData["Nivel"] as string ?? "h3";
+}
+
+<ul class="carta">
+    @foreach (var service in Model)
+    {
+        var pagina = $"/Services/{AestheticCenter.Web.Slug.Desde(service.Name)}";
+        <li>
+            <div class="carta-detalle">
+                @if (nivel == "h2")
+                {
+                    <h2><a href="@pagina">@service.Name</a></h2>
+                }
+                else
+                {
+                    <h3><a href="@pagina">@service.Name</a></h3>
+                }
+                <p>@service.Description</p>
+                <a href="@pagina" class="carta-mas" aria-label="Ver más sobre @service.Name">Ver más</a>
+            </div>
+            <span class="carta-duracion">@service.DurationMinutes min</span>
+            @* Abre WhatsApp con el mensaje ya escrito, nombrando el tratamiento. *@
+            <a href="@Sitio.WhatsAppCon($"Hola Patricia! Quiero reservar hora para {service.Name}.")"
+               target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm"
+               aria-label="Reservar @service.Name por WhatsApp">Reservar</a>
+        </li>
+    }
+</ul>

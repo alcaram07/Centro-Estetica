@@ -9,8 +9,12 @@ public class IndexModel : PageModel
     private readonly ILogger<IndexModel> _logger;
     private readonly TestimonialRepository _testimonialRepository;
 
-    public IndexModel(ILogger<IndexModel> logger, TestimonialRepository testimonialRepository)
+    private readonly ServiceRepository _serviceRepository;
+
+    public IndexModel(ILogger<IndexModel> logger, TestimonialRepository testimonialRepository,
+        ServiceRepository serviceRepository)
     {
+        _serviceRepository = serviceRepository;
         _logger = logger;
         _testimonialRepository = testimonialRepository;
     }
@@ -18,8 +22,11 @@ public class IndexModel : PageModel
     /// <summary>Reseñas reales aprobadas por Patricia, para mostrar en la home.</summary>
     public List<Testimonial> Testimonios { get; set; } = new();
 
+    public List<Service> Servicios { get; set; } = new();
+
     public async Task OnGetAsync()
     {
+        Servicios = await _serviceRepository.GetAllAsync();
         Testimonios = await _testimonialRepository.GetApprovedAsync(3);
     }
 }
